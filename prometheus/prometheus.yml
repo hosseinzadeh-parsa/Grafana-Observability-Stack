@@ -37,38 +37,38 @@ scrape_configs:
       - targets:
           - 'node-exporter:9100'
 
-  - job_name: 'cadvisor-public'
-    scheme: 'https'
-    basic_auth:
-      username: 'DevOps'
-      password: 'HvE5fRwzidB12e7IZfvJ'
-    tls_config:
-      server_name: 'pod1.monlog.byparsa.dev'
-      insecure_skip_verify: false
-    static_configs:
-      - targets:
-          - 'pod1.monlog.byparsa.dev:443'
-    sample_limit: 10000
-    metric_relabel_configs:
-      - action: labeldrop
-        regex: 'container_label_.+'
-      - action: labeldrop
-        regex: 'container_env_.+'
-      - action: labeldrop
-        regex: 'image'
+#  - job_name: 'cadvisor-public'
+#    scheme: 'https'
+#    basic_auth:
+#      username: 'DevOps'
+#      password: '<secret>'
+#    tls_config:
+#      server_name: 'pod1.monlog.byparsa.dev'
+#      insecure_skip_verify: false
+#    static_configs:
+#      - targets:
+#          - 'pod1.monlog.byparsa.dev:443'
+#    sample_limit: 10000
+#    metric_relabel_configs:
+#      - action: labeldrop
+#        regex: 'container_label_.+'
+#      - action: labeldrop
+#        regex: 'container_env_.+'
+#      - action: labeldrop
+#        regex: 'image'
 
-  - job_name: 'node-exporter-public'
-    scheme: 'https'
-    basic_auth:
-      username: 'DevOps'
-      password: 'HvE5fRwzidB12e7IZfvJ'
-    tls_config:
-      server_name: 'node1.monlog.byparsa.dev'
-      insecure_skip_verify: false
-    static_configs:
-      - targets:
-          - 'node1.monlog.byparsa.dev:443'
-    sample_limit: 10000
+#  - job_name: 'node-exporter-public'
+#    scheme: 'https'
+#    basic_auth:
+#      username: 'DevOps'
+#      password: '<secret>'
+#    tls_config:
+#      server_name: 'node1.monlog.byparsa.dev'
+#      insecure_skip_verify: false
+#    static_configs:
+#      - targets:
+#          - 'node1.monlog.byparsa.dev:443'
+#    sample_limit: 10000
 
   - job_name: 'blackbox_exporter'
     static_configs:

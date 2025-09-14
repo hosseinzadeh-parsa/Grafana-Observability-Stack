@@ -93,7 +93,7 @@ PUSHGATEWAY_SUB=pushgw
 LOKI_SUB=loki
 
 # Grafana Auth
-GRAFANA_USERNAME=DevOps
+GRAFANA_USERNAME=<GRAFANA_ADMIN_USERNAME>
 GRAFANA_PASSWORD=<GRAFANA_ADMIN_PASSWORD>
 GRAFANA_INSTALL_PLUGINS=grafana-clock-panel,marcusolsson-json-datasource
 
@@ -123,9 +123,9 @@ RESTART_POLICY=on-failure
 
 #  web auth information.
 #  how to generate password:
-#  echo HvE5fRwzidB12e7IZfvJ | htpasswd -s -n -i DevOps
+#  echo <TRAEFIK_WEB_PASSWROD> | htpasswd -s -n -i DevOps
 WEB_AUTH_USER=DevOps
-WEB_AUTH_PASS="{SHA}oMxcKDrhN0AhdqJYZdVZ+7Axa2w="
+WEB_AUTH_PASS="<TRAEFIK_WEB_PASSWROD_ENCRIPT>"
 ```
 
 > ℹ️ **Note:** In the Traefik core configuration (defined in your `.env` file),  

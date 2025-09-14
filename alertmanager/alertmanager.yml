@@ -1,10 +1,10 @@
 global:
   resolve_timeout: 1m
-#  smtp_smarthost: "<YOUR SMTP SERVER ADDRESS>"
-#  smtp_from: "<YOUR MAILBOX ADDRESS>"
-#  smtp_auth_username: "<YOUR MAILBOX ADDRESS>"
-#  smtp_auth_password: "<YOUR MAILBOX PASSWORD>"
-#  smtp_auth_identity: "<YOUR MAILBOX ADDRESS>"
+  smtp_smarthost: "<YOUR SMTP SERVER ADDRESS>"
+  smtp_from: "<YOUR MAILBOX ADDRESS>"
+  smtp_auth_username: "<YOUR MAILBOX ADDRESS>"
+  smtp_auth_password: "<YOUR MAILBOX PASSWORD>"
+  smtp_auth_identity: "<YOUR MAILBOX ADDRESS>"
 
 route:
   receiver: "Production_Environment"
@@ -21,9 +21,9 @@ route:
 receivers:
   - name: "Production_Environment"
     telegram_configs:
-      - bot_token: "8213429701:AAFtdM9DbYC_NipVA1sLSz3ADb0Fh3l3WnI"
+      - bot_token: "<YOUR TELEGRAM BOT TOKEN>"
         api_url: "https://api.telegram.org"
-        chat_id: -4842132027
+        chat_id: <YOUR TELEGRAM CHAT ID>
         parse_mode: ""
         send_resolved: true
         disable_notifications: false
@@ -31,6 +31,6 @@ receivers:
 #          proxy_url: "<YOUR HTTP PROXY FOR SENT TELEGRAM MESSAGE>"
 #          follow_redirects: true
 #          enable_http2: true
-#    email_configs:
-#      - to: "<YOUR RECEIVER MAILBOX>"
-#        send_resolved: true
+    email_configs:
+      - to: "<YOUR RECEIVER MAILBOX>"
+        send_resolved: true
