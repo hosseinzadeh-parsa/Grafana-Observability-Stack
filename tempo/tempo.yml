@@ -1,0 +1,97 @@
+# -----------------------------------------------------------------------------
+# Tempo single-node config (local/demo). Not for production use.
+# - Local storage for traces and WAL
+# - Optional TraceQL streaming over HTTP for Grafana
+# - Cache for frontend-search via memcached
+# -----------------------------------------------------------------------------
+
+stream_over_http_enabled: true  # Enable TraceQL streaming to Grafana
+
+server:
+  http_listen_port: 3200
+  log_level: info
+
+cache:
+  background:
+    writeback_goroutines: 5
+  caches:
+    - roles:
+        - frontend-search
+      memcached:
+        addresses: memcached:11211  # Docker network hostname:port (no SRV)
+
+query_frontend:
+  search:
+    duration_slo: 5s
+    throughput_bytes_slo: 1.073741824e+09
+    metadata_slo:
+      duration_slo: 5s
+      throughput_bytes_slo: 1.073741824e+09
+  trace_by_id:
+    duration_slo: 100ms
+  metrics:
+    max_duration: 200h            # Max time range for metrics queries
+    query_backend_after: 5m       # Defer to backend after this duration
+    duration_slo: 5s
+    throughput_bytes_slo: 1.073741824e+09
+
+distributor:
+  receivers:                      # Enable only the receivers you need
+    jaeger:
+      protocols:
+        thrift_http:
+          endpoint: "0.0.0.0:14268"
+        grpc:
+          endpoint: "0.0.0.0:14250"
+        thrift_binary:
+          endpoint: "0.0.0.0:6832"
+        thrift_compact:
+          endpoint: "0.0.0.0:6831"
+    zipkin:
+      endpoint: "0.0.0.0:9411"
+    otlp:
+      protocols:
+        grpc:
+          endpoint: "0.0.0.0:4317"
+        http:
+          endpoint: "0.0.0.0:4318"
+    opencensus:
+      endpoint: "0.0.0.0:55678"
+
+ingester:
+  max_block_duration: 5m          # Demo-friendly; production typically larger
+
+compactor:
+  compaction:
+    block_retention: 720h         # Trace retention (30 days)
+
+metrics_generator:
+  registry:
+    external_labels:
+      source: tempo
+      cluster: docker-compose
+  storage:
+    path: /var/tempo/generator/wal
+    remote_write:
+      - url: http://prometheus:9090/api/v1/write
+        send_exemplars: true
+  traces_storage:
+    path: /var/tempo/generator/traces
+  processor:
+    local_blocks:
+      filter_server_spans: false
+      flush_to_storage: true
+
+storage:
+  trace:
+    backend: local                 # Local filesystem backend
+    wal:
+      path: /var/tempo/wal
+    local:
+      path: /var/tempo/blocks
+
+overrides:
+  defaults:
+    metrics_generator:
+      processors: [service-graphs, span-metrics, local-blocks]
+      generate_native_histograms: both
